@@ -1,0 +1,233 @@
+\documentclass[reprint,aps,prb,superscriptaddress,longbibliography,floatfix,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newcommand{\Eh}{\hat{\bm{E}}}
+\newcommand{\bh}{\hat{\bm{b}}}
+\newcommand{\tv}{\hat{\bm{t}}}
+\newcommand{\bsig}{\bm{\sigma}}
+\newcommand{\Tp}{T_{\perp}}
+\newcommand{\kp}{\kappa_{\perp}}
+\newcommand{\half}{\tfrac{1}{2}}
+
+\begin{document}
+
+\title{Which part of the Aharonov-Casher phase is topological?}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+The Aharonov-Casher phase of a spin carried around a closed path in an electric field is path independent for a straight line charge, but it varies continuously once the line charge is tilted. We identify the part of the phase that remains quantized. When the field keeps a fixed direction $\Eh$ along the path, the spin-orbit field stays normal to $\Eh$ and $\bsig\cdot\Eh$ acts as a chiral symmetry. We show that the spin holonomy then factorizes exactly into a sign $(-1)^{\Tp}$ and the holonomy of a planar problem that carries no geometric phase, where $\Tp$ is the turning number of the path projected onto the plane normal to $\Eh$. The geometric phase is therefore $\pi\Tp$ for paths of any shape, planar or not, and for any profile of the field strength. A field whose direction follows the path breaks the symmetry, and the geometric phase becomes a continuous function of the geometry. The quantized value is lost through Landau-Zener transitions at points where the path runs nearly parallel to the field, with a probability $\exp(-\pi k_0/\kp)$ set by the spin-orbit wave number $k_0$ and the local curvature $\kp$ of the projected path. This explains why the phase of a ring in a strongly tilted homogeneous field stays below $\pi$ at moderate coupling.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A magnetic moment that encircles a line of charge acquires a phase that depends only on the enclosed charge per unit length~\cite{aharonov1984}. This Aharonov-Casher (AC) phase became the prototype of a topological phase for neutral particles, and the same spin-orbit mechanism controls the interference of electrons in mesoscopic rings with Rashba coupling~\cite{aronov1993,meijer2002,frustaglia2004,nagasawa2013}. In a ring, however, the spin-orbit field is not parallel to a fixed axis. The spin holonomy is then a genuine SU(2) rotation, and the phase is usually split into a dynamical and a geometric part~\cite{berry1984,aharonov1987}, the latter given by the solid angle swept by the spin and tunable by the coupling strength, by an in-plane Zeeman field~\cite{lyandageller1993,saarikoski2015}, or by the shape of the circuit~\cite{bercioux2005,vanveenhuizen2006,ying2016,wang2019prl,rodriguez2021,hijano2023}.
+
+Whether the AC phase deserves to be called topological has been questioned recently. Kuzmenko, Band, and Avishai showed that the phase of a ring threaded by a line charge changes continuously when the line is tilted away from the ring axis, and concluded that the phase is geometric and not topological~\cite{kuzmenko2025a,kuzmenko2025b}. The path independence of the original setting relies on a special geometry in which the spin-orbit field has the same direction everywhere, so that the problem is Abelian.
+
+Here we ask which part of the phase survives in the non-Abelian case. The answer depends on a symmetry and not on the details of the geometry. If the electric field has the same direction $\Eh$ at every point of the path, then $\bsig\cdot\Eh$ anticommutes with the spin-orbit coupling along the whole path. Under this chiral symmetry the holonomy factorizes exactly into a sign and a part without geometric phase. The sign is $(-1)^{\Tp}$, where $\Tp$ is the turning number of the path projected onto the plane normal to $\Eh$, an integer that cannot change under smooth deformations of a regular curve~\cite{TODO-whitney1937}. The geometric phase is thus a $\mathbb{Z}_2$ invariant, $\pi\Tp$ modulo $2\pi$, while the remaining phase is dynamical and scales with the projected length. A field that follows the path, as the field of a tilted line charge does, breaks the symmetry and leaves nothing quantized. This places the result of Refs.~\cite{kuzmenko2025a,kuzmenko2025b} and the quantized Berry phase $\pi$ of a Rashba ring at strong coupling~\cite{frustaglia2004} in one classification.
+
+The quantization requires the spin to follow the spin-orbit field. We show that it fails only near points where the path runs almost parallel to the field, that the failure is a Landau-Zener transition~\cite{TODO-landau1932,zener1932}, and that a single parameter, the ratio of the spin-orbit wave number to the curvature of the projected path, controls the crossover.
+
+\section{Holonomy and chiral symmetry}
+
+\subsection{Model}
+
+We consider a spin-$\half$ particle of mass $m$ confined to a closed curve $\mathcal{C}$ with arclength $s$ and unit tangent $\tv(s)$, subject to a spin-orbit coupling $\lambda\,\bsig\cdot(\Eh\times\bm{p})$. For a neutral particle with magnetic moment $\mu$ in a field $E$ one has $\lambda=\mu E/mc^{2}$~\cite{aharonov1984}; for conduction electrons $\lambda$ is the Rashba parameter divided by $\hbar$~\cite{meijer2002}. In one dimension the coupling is a pure SU(2) gauge field,
+\begin{equation}
+H=\frac{1}{2m}\left[p_s+\hbar k_0\,\bm{b}(s)\cdot\bsig\right]^{2},\qquad \bm{b}=\Eh\times\tv ,
+\label{eq:H}
+\end{equation}
+up to a spin-independent potential, with the spin-orbit wave number $k_0=m\lambda/\hbar$. The spin is transported along the curve by the holonomy
+\begin{equation}
+U=\mathcal{P}\exp\!\left[-i\oint_{\mathcal{C}}k_0\,\bm{b}(s)\cdot\bsig\,ds\right],
+\label{eq:U}
+\end{equation}
+and the spectrum of the closed curve, as well as its interference pattern, depends on the spin-orbit coupling only through the eigenvalues $e^{\pm i\varphi_{\mathrm{AC}}}$ of $U$, that is, through $\cos\varphi_{\mathrm{AC}}=\half\mathrm{Tr}\,U$~\cite{meijer2002,frustaglia2004,kuzmenko2025b}. The strength $k_0$ may depend on $s$. Equation~(\ref{eq:U}) contains no approximation beyond the one-dimensional confinement.
+
+\subsection{Exact factorization for a planar path}
+
+Let the field direction be the same at all points of the path. Then
+\begin{equation}
+\Gamma=\bsig\cdot\Eh,\qquad \{\Gamma,\bm{b}(s)\cdot\bsig\}=0\quad\text{for all } s ,
+\label{eq:Gamma}
+\end{equation}
+because $\bm{b}\perp\Eh$. The unit vector $\bh$ is confined to the great circle normal to $\Eh$ [Fig.~\ref{fig:symmetry}(b)].
+
+Consider first a planar curve in a field along the normal $\hat{\bm{z}}$ of the plane [Fig.~\ref{fig:symmetry}(a)]. Then $|\bm{b}|=1$ and $\bh=(\cos\vartheta,\sin\vartheta,0)$, where $\vartheta(s)$ is the tangent angle advanced by $\pi/2$ and $d\vartheta/ds=\kappa$ is the signed curvature. The substitution $\psi=e^{-i\sigma_z\vartheta(s)/2}\chi$ removes the rotation of $\bh$,
+\begin{equation}
+\frac{d\chi}{ds}=-i\left[k_0\,\sigma_x-\frac{\kappa(s)}{2}\,\sigma_z\right]\chi .
+\label{eq:rot}
+\end{equation}
+After one circuit the tangent angle has advanced by $2\pi T$, where the integer $T=\oint\kappa\,ds/2\pi$ is the turning number of the curve, and $e^{-i\sigma_z\pi T}=(-1)^{T}$. With $V=e^{-i\sigma_z\vartheta(0)/2}$ we obtain
+\begin{align}
+U&=(-1)^{T}\,V W V^{\dagger},\label{eq:fact}\\
+W&=\mathcal{P}\exp\!\left[-i\oint\!\left(k_0\sigma_x-\frac{\kappa}{2}\sigma_z\right)ds\right],\label{eq:W}
+\end{align}
+and therefore
+\begin{equation}
+\half\mathrm{Tr}\,U=(-1)^{T}\,\half\mathrm{Tr}\,W .
+\label{eq:trace}
+\end{equation}
+Equation~(\ref{eq:fact}) is exact for any $k_0(s)$ and any closed planar curve, self-intersecting or not.
+
+The factor $W$ describes a spin in the field $(k_0,0,-\kappa/2)$. This field stays in the half plane $k_0>0$ and encloses no solid angle, so $W$ carries no geometric phase. If the spin follows the field, $\half\mathrm{Tr}\,W=\cos\Phi$ with
+\begin{equation}
+\Phi=\oint\sqrt{k_0^{2}+\kappa^{2}/4}\;ds\simeq k_0L+\oint\frac{\kappa^{2}}{8k_0}\,ds ,
+\label{eq:Phi}
+\end{equation}
+where $L$ is the length of the curve and the last form holds for $k_0\gg|\kappa|$. Hence
+\begin{equation}
+\varphi_{\mathrm{AC}}=\pi T+\Phi \pmod{2\pi}.
+\label{eq:phiAC}
+\end{equation}
+The first term is the geometric phase. It equals half the solid angle $2\pi T$ swept by $\bh$ on its great circle, and Eq.~(\ref{eq:fact}) shows that it is exactly quantized: it is a property of the symmetry class and of the integer $T$, not of the adiabatic limit. The second term is dynamical and has no topological content; it grows with the length of the path and contains the curvature correction of Eq.~(\ref{eq:Phi}).
+
+Only the parity of $T$ enters. A circle has $T=1$ and a figure eight has $T=0$, so the two differ by a phase $\pi$ at equal $\Phi$ [Fig.~\ref{fig:symmetry}(a)]. A lima\c{c}on with an inner loop has $T=2$ and is equivalent to the figure eight.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig1_symmetry.pdf}
+\caption{A field of fixed direction confines the spin-orbit field to a great circle, which quantizes the geometric phase. (a) Direction $\bh=\Eh\times\tv$ of the spin-orbit field (blue arrows) along a circle and a figure eight for a field along the plane normal. After one circuit $\bh$ has turned $T$ times. (b) For a homogeneous field tilted from the normal, $\bh$ stays on the great circle normal to $\Eh$ and sweeps the solid angle $2\pi\Tp$. (c) For a line charge tilted by $45^{\circ}$ from the axis of a circular path, $\bh$ leaves the great circle and encloses a solid angle $\Omega$ that varies continuously with the tilt; the loop shown is traversed twice.}
+\label{fig:symmetry}
+\end{figure*}
+
+\subsection{Arbitrary paths and field directions}
+
+The planar result extends to any closed space curve and any fixed field direction. Let $\alpha(s)$ be the angle between $\tv$ and $\Eh$. Then $|\bm{b}|=\sin\alpha$, and $\sin\alpha\,ds=ds_{\perp}$ is the arclength of the curve $\mathcal{C}_{\perp}$ obtained by projecting $\mathcal{C}$ onto the plane normal to $\Eh$. Moreover $\bh=\Eh\times\tv_{\perp}$, where $\tv_{\perp}$ is the unit tangent of $\mathcal{C}_{\perp}$. Equation~(\ref{eq:U}) becomes
+\begin{equation}
+U[\mathcal{C},\Eh]=\mathcal{P}\exp\!\left[-i\oint_{\mathcal{C}_{\perp}}k_0\,(\Eh\times\tv_{\perp})\cdot\bsig\,ds_{\perp}\right],
+\label{eq:proj}
+\end{equation}
+which is the planar problem of the previous subsection for the projected curve with the same $k_0$. All results carry over with the replacements $T\to\Tp$, $\kappa\to\kp$, and $L\to L_{\perp}$:
+\begin{equation}
+\half\mathrm{Tr}\,U=(-1)^{\Tp}\,\half\mathrm{Tr}\,W[\kp].
+\label{eq:main}
+\end{equation}
+The geometric phase of a spin in a field of fixed direction is $\pi\Tp$, where $\Tp$ is the turning number of the projected path. Neither the out-of-plane excursion of the path, nor its knot type, nor the tilt of the field enters separately.
+
+The integer $\Tp$ is defined as long as $\mathcal{C}_{\perp}$ is a regular curve, that is, as long as the tangent is nowhere parallel to the field. Regular closed plane curves with different turning numbers cannot be deformed into each other~\cite{TODO-whitney1937}. The geometric phase can therefore change only if the path passes through a configuration with $\tv\parallel\Eh$ at some point. There $\bm{b}=0$: the local spin splitting, which plays the role of the gap, closes.
+
+We checked Eq.~(\ref{eq:main}) on seven closed curves, three planar and four nonplanar, by evaluating Eq.~(\ref{eq:U}) as an ordered product of exact SU(2) rotations. To isolate the nondynamical part we use
+\begin{equation}
+Z=\langle +|U|+\rangle\,e^{ik_0L_{\perp}},
+\label{eq:Z}
+\end{equation}
+where $|+\rangle$ is the eigenstate of $\bh(0)\cdot\bsig$ with eigenvalue $+1$, and average $Z$ over a window of $k_0$ so that nonadiabatic contributions with a different dynamical phase cancel. Equations~(\ref{eq:Phi}) and (\ref{eq:main}) predict $\langle Z\rangle=(-1)^{\Tp}\langle\exp(-i\oint\kp^{2}ds_{\perp}/8k_0)\rangle$. Figure~\ref{fig:curves} shows that the sign of $\langle Z\rangle$ follows the parity of $\Tp$ in all cases, including a trefoil knot whose projection has $\Tp=2$ and a toroidal coil with $\Tp=1$, and that the small deviation of $|\mathrm{Re}\langle Z\rangle|$ from unity is the curvature correction.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig2_curves.pdf}
+\caption{The sign of the adiabatic amplitude is $(-1)^{\Tp}$ for planar and nonplanar paths. Symbols: $\mathrm{Re}\langle Z\rangle$ from Eq.~(\ref{eq:Z}) for a homogeneous field along $\hat{\bm{z}}$, averaged over 64 values of $k_0$ between 60 and 80 in units of the inverse curve size (circles: planar curves; squares: nonplanar curves). Bars: $(-1)^{\Tp}\langle\exp(-i\oint\kp^{2}ds_{\perp}/8k_0)\rangle$. Top row: projections of the curves onto the plane normal to the field. Numerical values and predictions differ by less than $2\times10^{-3}$.}
+\label{fig:curves}
+\end{figure}
+
+\section{Fields that follow the path}
+
+The factorization rests on Eq.~(\ref{eq:Gamma}). It fails when the direction of the field changes along the path, because no single $\Gamma$ then anticommutes with $\bm{b}(s)\cdot\bsig$ everywhere. The tilted line charge of Refs.~\cite{kuzmenko2025a,kuzmenko2025b} is such a case. For a circular path of radius $r$ in the $xy$ plane and a line charge through its center, tilted by $\theta$ from the $z$ axis toward $x$, the field at azimuth $\phi$ gives
+\begin{align}
+\bm{b}&\propto\left(f\cos\phi,\;f\sin\phi,\;1\right),\label{eq:line}\\
+f(\phi)&=\frac{\sin\theta\cos\theta\cos\phi}{\cos^{2}\theta\cos^{2}\phi+\sin^{2}\phi}.\nonumber
+\end{align}
+At $\theta=0$ the spin-orbit field is parallel to $\hat{\bm{z}}$ everywhere. The problem is Abelian, the geometric phase vanishes, and the whole phase is the path-independent phase of Ref.~\cite{aharonov1984}. For $\theta\neq0$ the direction $\bh$ leaves the pole and encloses a solid angle $\Omega(\theta)=\oint(1-1/\sqrt{1+f^{2}})\,d\phi$ [Fig.~\ref{fig:symmetry}(c)], so that the adiabatic spin acquires the geometric phase $\gamma=-\Omega/2$, a continuous function of the tilt.
+
+Figure~\ref{fig:tilt} contrasts the two cases at equal tilt. For the line charge, $\gamma=\arg\langle Z\rangle$ follows $-\Omega/2$. For a homogeneous field tilted by the same angle, $\gamma$ stays at $\pi$, apart from the curvature term of Eq.~(\ref{eq:Phi}) for the projected ellipse, until the tilt approaches $90^{\circ}$. The two fields differ in symmetry, not in strength or tilt.
+
+The same distinction applies to rings in a field with a radial component~\cite{wang2005}: such a field rotates with the tangent, its direction is not fixed along the path, and the geometric phase is not quantized. Table~\ref{tab:class} summarizes the three situations.
+
+\begin{table}
+\caption{Geometric phase $\gamma$ of the adiabatic spin for the field configurations discussed in the text.}
+\label{tab:class}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Field along the path & Symmetry & $\gamma$ \\
+\hline
+$\bh$ constant (line charge on axis) & U(1) & $0$ \\
+$\Eh$ constant (homogeneous field) & chiral, $\bsig\cdot\Eh$ & $\pi\Tp$ \\
+$\Eh$ varies (tilted line charge) & none & $-\Omega/2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig3_tilt.pdf}
+\caption{The geometric phase is quantized for a field of fixed direction and continuous for a field that follows the path. Geometric phase $\gamma=\arg\langle Z\rangle$ of a spin on a circular path as a function of the tilt angle $\theta$ of the field source. Circles: homogeneous field; solid line: $\pi-\langle 1/k_0\rangle\oint\kp^{2}ds_{\perp}/8$ for the projected ellipse. Squares: line charge through the center of the path, Eq.~(\ref{eq:line}); dashed line: $-\Omega/2$. The average runs over 64 values of $k_0r$ between 40 and 60. Symbols and lines differ by less than 0.03~rad except at $\theta=85^{\circ}$ for the homogeneous field, where adiabaticity fails (Sec.~\ref{sec:lz}).}
+\label{fig:tilt}
+\end{figure}
+
+\section{Loss of quantization}
+\label{sec:lz}
+
+The sign in Eq.~(\ref{eq:main}) is exact, but it translates into a phase shift of the interference pattern only if $W$ reduces to a dynamical phase factor. This requires $k_0\gg|\kp|$. The condition is violated first where the projected curve is most strongly curved, which is where the path comes closest to the field direction.
+
+Let the angle $\alpha(s)$ between $\tv$ and $\Eh$ have a minimum $\alpha_0$ at $s_0$. Near this point
+\begin{equation}
+k_0\bm{b}\simeq k_0\sin\alpha_0\,\hat{\bm{e}}_1+k_0\kappa_n(s-s_0)\,\hat{\bm{e}}_2 ,
+\label{eq:lzH}
+\end{equation}
+with orthogonal unit vectors $\hat{\bm{e}}_{1,2}$ normal to $\Eh$ and $\kappa_n$ the curvature of $\mathcal{C}$ times the component of its principal normal perpendicular to $\Eh$. Equation~(\ref{eq:lzH}) is the Landau-Zener problem~\cite{TODO-landau1932,zener1932} with gap $k_0\sin\alpha_0$ and sweep rate $2k_0\kappa_n$. The probability that the spin does not follow the field is
+\begin{equation}
+P=\exp\!\left(-\frac{\pi k_0\sin^{2}\alpha_0}{\kappa_n}\right)=\exp\!\left(-\frac{\pi k_0}{\kappa_{\perp,\max}}\right),
+\label{eq:P}
+\end{equation}
+where the second form uses the curvature $\kappa_n/\sin^{2}\alpha_0$ of the projected curve at $s_0$. For a circle of radius $r$ in a homogeneous field tilted by $\theta$ from its axis the projection is an ellipse with $\kappa_{\perp,\max}=1/(r\cos^{2}\theta)$, and
+\begin{equation}
+P=\exp(-\pi x),\qquad x=k_0r\cos^{2}\theta .
+\label{eq:Pring}
+\end{equation}
+The crossover is governed by the single variable $x$. Figure~\ref{fig:crossover}(a) confirms Eq.~(\ref{eq:Pring}) for one passage, and Fig.~\ref{fig:crossover}(b) shows that the weight of the adiabatic amplitude of a closed path with two such points is $1-P$, for a circle and for a figure eight alike. The phase of $\langle Z\rangle$ remains at $\pi\Tp$ while its weight decreases; the quantized phase is not shifted but depleted. In the limit $\theta=90^{\circ}$ the projection of a planar path degenerates to a segment, the coupling becomes Abelian, and $U=1$.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig4_crossover.pdf}
+\caption{The quantized phase is lost through Landau-Zener transitions controlled by $x=k_0r\cos^{2}\theta$. (a) Probability $P$ that the spin leaves the instantaneous eigenstate on a half circle of radius $r$ in a homogeneous field tilted by $\theta$ from the normal, for three coupling strengths; line: Eq.~(\ref{eq:Pring}). (b) Weight $|\langle Z\rangle|$ of the adiabatic amplitude after a full circuit of a circle and of a figure eight, each with two points of closest approach to the field direction and local radius of curvature $r$ there; line: $1-e^{-\pi x}$ averaged over the same window of $k_0$ (15\% around the quoted value). Symbols and lines differ by at most 0.006 in (a) and 0.04 in (b).}
+\label{fig:crossover}
+\end{figure}
+
+For a ring the two passages interfere. One amplitude follows the field on both halves and carries $(-1)^{\Tp}(1-P)$ times the dynamical phase factor. In the other the spin flips at both points; the dynamical phases of the two halves then cancel by symmetry and the amplitude is $P$. To this accuracy
+\begin{equation}
+\half\mathrm{Tr}\,U\simeq-(1-P)\cos\Phi+P ,
+\label{eq:env}
+\end{equation}
+so that $\cos\varphi_{\mathrm{AC}}\ge-1+2P$: the phase cannot reach $\pi$ until $P$ is negligible. Figure~\ref{fig:ring} compares the lower envelope $-1+2e^{-\pi x}$ with the exact $\half\mathrm{Tr}\,U$ of a ring in a tilted homogeneous field, the configuration studied in Ref.~\cite{kuzmenko2025b}. At a tilt of $67.5^{\circ}$ the phase stays well below $\pi$ for $k_0r\lesssim 4$ and approaches it only for $k_0r\gg 1/\cos^{2}\theta$. A maximum below $\pi$ at moderate coupling is therefore a nonadiabatic effect and does not contradict the quantization of the geometric phase.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig5_ring.pdf}
+\caption{The Aharonov-Casher phase of a ring in a tilted homogeneous field reaches $\pi$ only beyond the Landau-Zener crossover. Solid lines: exact $\half\mathrm{Tr}\,U=\cos\varphi_{\mathrm{AC}}$ versus $A_0=k_0R$ for a ring of radius $R$ and tilt angles (a) $0^{\circ}$, (b) $45^{\circ}$, and (c) $67.5^{\circ}$. Dashed lines: lower envelope $-1+2\exp(-\pi A_0\cos^{2}\theta)$ from Eq.~(\ref{eq:env}). The shaded band marks $A_0\le3.5$, where the minimum of $\half\mathrm{Tr}\,U$ is $-1.000$, $-0.998$, and $-0.437$ for the three tilts; on the full range it is $-1.000$, $-1.000$, and $-0.998$.}
+\label{fig:ring}
+\end{figure}
+
+\section{Discussion}
+
+Equation~(\ref{eq:main}) separates three notions that are often merged. The path-independent phase of the original AC setting belongs to the Abelian case and survives no generic deformation. The geometric phase of a field of fixed direction is a $\mathbb{Z}_2$ invariant protected by the chiral symmetry $\bsig\cdot\Eh$ and by the local splitting $k_0\sin\alpha$, which must not close. Everything else, including the geometric phase of a field that follows the path, is continuous. In this sense the answer to the question in the title is: only the sign $(-1)^{\Tp}$.
+
+The sign has a direct signature. For a loop threaded by a magnetic flux $\phi_B$ the holonomy acquires the factor $e^{2\pi i\phi_B/\phi_0}$ with the flux quantum $\phi_0$, and the levels depend on $\phi_B/\phi_0\pm\varphi_{\mathrm{AC}}/2\pi$. According to Eq.~(\ref{eq:phiAC}), two loops with equal $\Phi$ and opposite parity of $\Tp$ have flux patterns of period $\phi_0$ displaced by half a period. The sign is invisible in interference between time-reversed paths, which involves
+\begin{equation}
+\half\mathrm{Tr}\,U^{2}=2\left(\half\mathrm{Tr}\,U\right)^{2}-1 ,
+\end{equation}
+so that $(-1)^{\Tp}$ cancels. Measurements on ring arrays~\cite{nagasawa2013} that probe the period $\phi_0/2$ are thus insensitive to it; a test requires the period-$\phi_0$ signal of loops with self-intersections or with a controlled tilt of the field.
+
+Equation~(\ref{eq:fact}) is not restricted to smooth curves. For a polygon with straight edges of total length $L$ and exterior angles $\alpha_j$, $W$ is a product of edge rotations about $\sigma_x$ and corner rotations $e^{i\alpha_j\sigma_z/2}$, and the coefficient of $e^{\pm ik_0L}$ in $\half\mathrm{Tr}\,U$ is $\half(-1)^{T}\prod_j\cos(\alpha_j/2)$. The sign of the highest harmonic is again set by the turning number, also for irregular and self-intersecting polygons, while corners reduce its weight in the same way as the Landau-Zener points do for smooth curves. Regular polygons, for which closed expressions are known~\cite{bercioux2005,vanveenhuizen2006}, are the special case $T=1$.
+
+The crossover variable $k_0/\kappa_{\perp,\max}$ also indicates where the invariant is relevant. We expect it to be accessible in semiconductor rings, where several oscillations of the AC phase have been resolved~\cite{nagasawa2013}, whereas interferometry with neutral particles in laboratory fields operates far in the opposite limit, $k_0L\ll1$, where the distinction between geometric and dynamical parts is immaterial.
+
+\section{Conclusion}
+
+We have shown that the spin holonomy of a closed path in an electric field of fixed direction factorizes exactly into the sign $(-1)^{\Tp}$ and a factor without geometric phase. The geometric part of the Aharonov-Casher phase is then quantized to $\pi\Tp$, with $\Tp$ the turning number of the path projected onto the plane normal to the field, for planar and nonplanar paths and for any profile of the coupling strength. The quantization is protected by the chiral symmetry $\bsig\cdot\Eh$; a field whose direction follows the path removes it. The invariant is depleted, not shifted, by Landau-Zener transitions with probability $\exp(-\pi k_0/\kappa_{\perp,\max})$ at points where the path approaches the field direction, which accounts for the reduced phase of rings in strongly tilted homogeneous fields.
+
+\begin{acknowledgments}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050). Claude (Anthropic) was used to assist with the derivations, the numerical checks, and the drafting of the text; the author verified all results and takes full responsibility for the content.
+\end{acknowledgments}
+
+\section*{Data availability}
+
+The data that support the findings of this article, and the code that generates the data and the figures, are openly available~\cite{won_repo}.
+
+\bibliography{refs}
+
+\end{document}
